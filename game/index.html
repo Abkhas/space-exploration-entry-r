@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last River</title>
+<!--
+  THE LAST RIVER — Captain Ines Duarte flies SV UNDINE, carrying the
+  last water down the last river to the SEA, the last sea, before THE
+  DROUGHT drinks the river dry. The map IS a river valley: a winding
+  river with banks, towns, a dam, rapids, a dry oxbow — a place, not
+  a diagram. The ship sails mid-river with a wake behind it.
+
+  What it is: a complete space exploration game in static files.
+  - A ship on a map: SV UNDINE on the river, eleven places worth
+    reaching, one (OXBOW) already drunk dry by the Drought.
+  - Resources that make a route a decision: FUEL 46/56, HULL, CREW,
+    FLOW (the river falling), LOCKS 1/3, SITES, CONTRACTS, CASKS —
+    and a priced ten-leg route, 77 FUEL against a 56 tank.
+  - Discoveries that change the next move: the MILL survey finds the
+    deep channel (−2 FUEL/leg); the FALLS dive recovers drowned
+    casks; the DAM mill-race scoops +12 FUEL and opens a lock; the
+    flood surge rides free at a price; the fork at CONFLUENCE asks
+    ESTUARY (calm, +2 casks) or WEIR (fast, HULL −8).
+  - A log of what was found, on every screen.
+
+  How to play: WASD thrusts with drift. 1-9/0 selects a world in
+  route order, ENTER flies the priced leg. SPACE scans at the MILL.
+  E works the DAM mill-race. R dives at the FALLS. G rides the flood
+  surge to the selected world for 0 fuel. Reach the SEA with LOCKS
+  3/3 to carry the last water home.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1226; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Last River: sail SV Undine down the last river to the Sea before the Drought drinks it dry"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
