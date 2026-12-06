@@ -65,7 +65,9 @@ if (shot >= 1 && shot <= 4) {
     if (digit >= 0 && digit < ROUTE_KEYS.length) {
       st.selected = ROUTE_KEYS[digit];
     } else if (e.key === 'Enter') {
+      const before = st.at;
       flyTo(st, st.selected);
+      if (st.at !== before) snapShip();
     } else if (e.key === ' ') {
       scan(st);
     } else if (e.key.toLowerCase() === 'e') {
@@ -73,11 +75,22 @@ if (shot >= 1 && shot <= 4) {
     } else if (e.key.toLowerCase() === 'r') {
       dive(st);
     } else if (e.key.toLowerCase() === 'g') {
+      const before = st.at;
       floodRide(st, st.selected);
+      if (st.at !== before) snapShip();
     }
     announce(st);
   });
   window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+
+  // Flying a leg moves the ship to the new world: the free-sailing
+  // position snaps to the arrival, so the map never shows the ship
+  // somewhere the save says it is not.
+  function snapShip() {
+    const w = worldById(st.at);
+    if (!w) return;
+    ship.x = w.x; ship.y = w.y; ship.vx = 0; ship.vy = 0;
+  }
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -89,8 +102,10 @@ if (shot >= 1 && shot <= 4) {
     if (keys.has('a') || keys.has('arrowleft')) ship.vx -= thrust * dt;
     if (keys.has('d') || keys.has('arrowright')) ship.vx += thrust * dt;
     ship.vx *= 0.96; ship.vy *= 0.96;
-    ship.x = Math.max(30, Math.min(850, ship.x + ship.vx * dt + 6 * dt));
-    ship.y = Math.max(40, Math.min(610, ship.y + ship.vy * dt + 4 * dt));
+    // A gentle downstream current — slow enough that the ship stays
+    // on the river for a whole session (flying a leg snaps it back).
+    ship.x = Math.max(30, Math.min(850, ship.x + ship.vx * dt + 2 * dt));
+    ship.y = Math.max(40, Math.min(610, ship.y + ship.vy * dt + 1.5 * dt));
     ctx.save();
     const s = Math.min(canvas.width / 1280, canvas.height / 720);
     ctx.scale(s, s);

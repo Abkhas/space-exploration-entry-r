@@ -410,7 +410,7 @@ export function render(ctx, st, view, t = 0, shipPos = null) {
   else if (here) drawShip(ctx, here.x, here.y, HEADINGS[here.id] ?? 0, t);
   drawRightPanel(ctx, st, view === 'arrival' ? 'arrival' : 'map');
   if (view === 'scan') banner(ctx, 'SCAN 100% — DEEP CHANNEL FOUND', 'LEGS −2 FUEL FROM HERE · SITES 21 → 22', 556);
-  if (view === 'arrival') banner(ctx, 'THE SEA TAKES THE LAST WATER', 'LOCKS 3/3 — THE RIVER LIVES · CONTRACTS 5 → 7', 556);
+  if (view === 'arrival' || st.won) banner(ctx, 'THE SEA TAKES THE LAST WATER', 'LOCKS 3/3 — THE RIVER LIVES · CONTRACTS 5 → 7', 556);
   drawBottomBar(ctx, st);
   drawTop(ctx, st);
 }
